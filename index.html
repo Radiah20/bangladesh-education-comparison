@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bangladesh vs World: What Are Kids Actually Learning?</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bd: #d62828;
+    --bd-light: #fff0f0;
+    --world: #1a6b3c;
+    --world-light: #edfaf2;
+    --dark: #0f1117;
+    --mid: #1e2330;
+    --accent: #f4a261;
+    --accent2: #2ec4b6;
+    --text: #e8eaf0;
+    --muted: #8892a4;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0f1117 0%, #1a0a0a 50%, #0a1a14 100%);
+    padding: 80px 40px 60px;
+    text-align: center;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(214,40,40,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(26,107,60,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(244,162,97,0.15);
+    border: 1px solid rgba(244,162,97,0.3);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(32px, 6vw, 62px);
+    font-weight: 900;
+    line-height: 1.05;
+    max-width: 820px;
+    margin: 0 auto 20px;
+  }
+
+  .hero h1 span.bd { color: var(--bd); }
+  .hero h1 span.world { color: #4ade80; }
+
+  .hero-sub {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 600px;
+    margin: 0 auto 40px;
+  }
+
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .legend-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* INTRO SHOCK STATS */
+  .shock-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .shock-stat {
+    background: var(--mid);
+    padding: 28px 24px;
+    text-align: center;
+    transition: background 0.3s;
+  }
+
+  .shock-stat:hover { background: #252b3b; }
+
+  .shock-num {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .shock-num.red { color: var(--bd); }
+  .shock-num.green { color: #4ade80; }
+  .shock-num.orange { color: var(--accent); }
+  .shock-num.teal { color: var(--accent2); }
+
+  .shock-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    padding: 60px 40px 0;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 600px;
+    margin-bottom: 32px;
+  }
+
+  /* CLASS CARDS */
+  .classes-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 40px 60px;
+  }
+
+  .class-block {
+    margin-bottom: 4px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: border-color 0.3s;
+  }
+
+  .class-block:hover {
+    border-color: rgba(255,255,255,0.15);
+  }
+
+  .class-header {
+    display: grid;
+    grid-template-columns: 90px 1fr 1fr;
+    gap: 0;
+    background: #16191f;
+    cursor: pointer;
+    user-select: none;
+    align-items: stretch;
+  }
+
+  .class-num {
+    background: var(--mid);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 12px;
+    border-right: 1px solid var(--border);
+  }
+
+  .class-num .grade-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  .class-num .grade-n {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .class-num .age-label {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .class-header-col {
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .class-header-col.bd-col { border-right: 1px solid var(--border); }
+
+  .col-flag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .col-flag .flag { font-size: 18px; }
+  .col-flag.bd { color: var(--bd); }
+  .col-flag.world { color: #4ade80; }
+
+  .col-preview {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .chevron {
+    transition: transform 0.3s;
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  .class-block.open .chevron { transform: rotate(180deg); }
+
+  /* EXPANDED CONTENT */
+  .class-body {
+    display: none;
+    grid-template-columns: 90px 1fr 1fr;
+    border-top: 1px solid var(--border);
+  }
+
+  .class-block.open .class-body { display: grid; }
+
+  .class-body-spacer {
+    background: #12141a;
+    border-right: 1px solid var(--border);
+  }
+
+  .class-col {
+    padding: 24px;
+  }
+
+  .class-col.bd-body {
+    background: linear-gradient(135deg, rgba(214,40,40,0.04) 0%, #12141a 100%);
+    border-right: 1px solid var(--border);
+  }
+
+  .class-col.world-body {
+    background: linear-gradient(135deg, rgba(26,107,60,0.04) 0%, #12141a 100%);
+  }
+
+  .col-section-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .col-section-title.bd { color: var(--bd); border-color: rgba(214,40,40,0.25); }
+  .col-section-title.world { color: #4ade80; border-color: rgba(74,222,128,0.25); }
+
+  .subject-list { list-style: none; margin-bottom: 20px; }
+
+  .subject-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 5px 0;
+    font-size: 13.5px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .subject-item:last-child { border-bottom: none; }
+
+  .subject-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  .tag.bad { background: rgba(214,40,40,0.15); color: #ff8080; border: 1px solid rgba(214,40,40,0.2); }
+  .tag.good { background: rgba(74,222,128,0.12); color: #4ade80; border: 1px solid rgba(74,222,128,0.2); }
+  .tag.neutral { background: rgba(244,162,97,0.12); color: var(--accent); border: 1px solid rgba(244,162,97,0.2); }
+
+  .fact-box {
+    background: rgba(255,255,255,0.04);
+    border-left: 3px solid;
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+
+  .fact-box.bd { border-color: var(--bd); }
+  .fact-box.world { border-color: #4ade80; }
+
+  .wow-fact {
+    font-size: 12px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-top: 10px;
+    font-style: italic;
+  }
+
+  .wow-fact.bad { background: rgba(214,40,40,0.08); color: #ff9999; }
+  .wow-fact.good { background: rgba(46,196,182,0.08); color: var(--accent2); }
+
+  /* BIG CONTRAST SECTION */
+  .contrast-section {
+    background: var(--mid);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px;
+  }
+
+  .contrast-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .contrast-card {
+    border-radius: 16px;
+    padding: 30px;
+    border: 1px solid;
+  }
+
+  .contrast-card.bd-card {
+    background: rgba(214,40,40,0.06);
+    border-color: rgba(214,40,40,0.2);
+  }
+
+  .contrast-card.world-card {
+    background: rgba(26,107,60,0.06);
+    border-color: rgba(74,222,128,0.2);
+  }
+
+  .contrast-card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .contrast-card-title.bd { color: var(--bd); }
+  .contrast-card-title.world { color: #4ade80; }
+
+  .contrast-card-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .vs-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 13.5px;
+  }
+
+  .vs-item:last-child { border-bottom: none; }
+  .vs-icon { font-size: 18px; flex-shrink: 0; }
+
+  .vs-label { font-weight: 500; color: var(--text); margin-bottom: 2px; }
+  .vs-desc { font-size: 12px; color: var(--muted); }
+
+  /* MISSING SKILLS SECTION */
+  .missing-section {
+    padding: 60px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .missing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .missing-card {
+    border-radius: 12px;
+    padding: 22px 20px;
+    border: 1px solid var(--border);
+    background: #14171e;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .missing-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,0.12);
+  }
+
+  .missing-icon { font-size: 28px; margin-bottom: 10px; }
+
+  .missing-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: var(--text);
+  }
+
+  .missing-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .missing-compare {
+    margin-top: 10px;
+    font-size: 11.5px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: rgba(46,196,182,0.08);
+    color: var(--accent2);
+    border: 1px solid rgba(46,196,182,0.15);
+  }
+
+  /* FOOTER */
+  .footer {
+    background: #0a0d12;
+    border-top: 1px solid var(--border);
+    padding: 30px 40px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { padding: 50px 20px 40px; }
+    .classes-container { padding: 20px 16px 40px; }
+    .section-header { padding: 40px 16px 0; }
+    .class-header, .class-body { grid-template-columns: 60px 1fr; }
+    .class-header .class-header-col.world-col, .class-body .world-body { display: none; }
+    .contrast-grid { grid-template-columns: 1fr; }
+    .missing-section { padding: 40px 16px; }
+    .contrast-section { padding: 40px 16px; }
+    .shock-stats { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ANIMATION */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .class-block { animation: fadeIn 0.4s ease both; }
+  .class-block:nth-child(1) { animation-delay: 0.05s; }
+  .class-block:nth-child(2) { animation-delay: 0.1s; }
+  .class-block:nth-child(3) { animation-delay: 0.15s; }
+  .class-block:nth-child(4) { animation-delay: 0.2s; }
+  .class-block:nth-child(5) { animation-delay: 0.25s; }
+  .class-block:nth-child(6) { animation-delay: 0.3s; }
+  .class-block:nth-child(7) { animation-delay: 0.35s; }
+  .class-block:nth-child(8) { animation-delay: 0.4s; }
+  .class-block:nth-child(9) { animation-delay: 0.45s; }
+  .class-block:nth-child(10) { animation-delay: 0.5s; }
+
+  .controls {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 40px 0;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .ctrl-btn {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .ctrl-btn:hover {
+    background: rgba(255,255,255,0.1);
+    color: var(--text);
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Curriculum Comparison · Class 1 to 10</div>
+  <h1>What Are <span class="bd">Bangladeshi Kids</span> Learning vs. the <span class="world">World's Best Systems?</span></h1>
+  <p class="hero-sub">A class-by-class breakdown of what's actually taught — and what's missing — compared to Finland, Singapore, and Japan</p>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--bd)"></div> Bangladesh (NCTB Curriculum)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#4ade80"></div> Finland / Singapore / Japan</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div> Observations & Key Facts</div>
+  </div>
+</div>
+
+<!-- SHOCK STATS -->
+<div class="shock-stats">
+  <div class="shock-stat">
+    <div class="shock-num red">14</div>
+    <div class="shock-label">Books carried by Class 6 students in Bangladesh</div>
+  </div>
+  <div class="shock-stat">
+    <div class="shock-num green">6</div>
+    <div class="shock-label">Books in Finnish Grade 6 (with NO homework before age 7)</div>
+  </div>
+  <div class="shock-stat">
+    <div class="shock-num orange">2019</div>
+    <div class="shock-label">Last year JSC (Class 8 exam) was held — now permanently abolished</div>
+  </div>
+  <div class="shock-stat">
+    <div class="shock-num teal">1</div>
+    <div class="shock-label">High-stakes national exam in Finland (only at end of high school)</div>
+  </div>
+  <div class="shock-stat">
+    <div class="shock-num red">43:1</div>
+    <div class="shock-label">Bangladesh pupil-to-teacher ratio</div>
+  </div>
+  <div class="shock-stat">
+    <div class="shock-num green">13:1</div>
+    <div class="shock-label">Finland's pupil-to-teacher ratio</div>
+  </div>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <button class="ctrl-btn" onclick="expandAll()">Expand All Classes</button>
+  <button class="ctrl-btn" onclick="collapseAll()">Collapse All</button>
+</div>
+
+<!-- CLASS COMPARISON -->
+<div class="section-header">
+  <div class="section-title">Class-by-Class Curriculum Comparison</div>
+  <div class="section-desc">Click any grade to expand. Red = Bangladesh problems. Green = what top systems do instead.</div>
+</div>
+
+<div class="classes-container" id="classesContainer">
+
+  <!-- CLASS 1 -->
+  <div class="class-block" id="class1">
+    <div class="class-header" onclick="toggle('class1')">
+      <div class="class-num">
+        <span class="grade-label">Class</span>
+        <span class="grade-n">1</span>
+        <span class="age-label">Age 6–7</span>
+      </div>
+      <div class="class-header-col bd-col">
+        <div class="col-flag bd"><span class="flag">🇧🇩</span> Bangladesh</div>
+        <span class="col-preview">Bangla, English, Math + heavy exams at 6</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="class-header-col world-col">
+        <div class="col-flag world"><span class="flag">🌍</span> Finland / Singapore / Japan</div>
+        <span class="col-preview">Play, social skills, curiosity, no exams</span>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="class-body">
+      <div class="class-body-spacer"></div>
+      <div class="class-col bd-body">
+        <div class="col-section-title bd">🇧🇩 Bangladesh — Class 1</div>
+        <ul class="subject-list">
+          <li class="subject-item"><span class="subject-icon">📚</span><div><strong>Bangla (Amaar Bangla Boi)</strong> — Reading, writing, grammar. Children expected to memorize full poems and passages word-for-word.</div></li>
+          <li class="subject-item"><span class="subject-icon">🔤</span><div><strong>English for Today</strong> — Alphabet, basic words, sentences. Taught via rote drilling.</div></li>
+          <li class="subject-item"><span class="subject-icon">🔢</span><div><strong>Mathematics (Gonit)</strong> — Numbers 1–100, addition, subtraction. Lots of written exercises. Heavy exam pressure from the start.</div></li>
+          <li class="subject-item"><span class="subject-icon">🕌</span><div><strong>Religion (Islam / Hindu / Christian)</strong> — Mandatory religious moral education. Arabic prayers memorized even without understanding.</div></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag bad">📝 Written exams at age 6</span>
+          <span class="tag bad">🎒 Heavy school bags</span>
+          <span class="tag bad">😰 Memorize poems verbatim</span>
+          <span class="tag bad">❌ No play-based learning</span>
+        </div>
+        <div class="wow-fact bad">⚠️ Reality: Kindergartens in Bangladesh give even more books than NCTB mandates — sometimes 6–8 books for Class 1 alone. Parents routinely hire private tutors for 6-year-olds.</div>
+        <div class="fact-box bd">Missing subjects: No social skills class, no art (structured), no physical activity period, no "how to be a student" orientation, no emotional learning.</div>
+      </div>
+      <div class="class-col world-body">
+        <div class="col-section-title world">🌍 Finland — Grade 1</div>
+        <ul class="subject-list">
+          <li class="subject-item"><span class="subject-icon">🎮</span><div><strong>Play-based Learning</strong> — First 2 years heavily play and exploration based. Formal reading/writing begins at age 7.</div></li>
+          <li class="subject-item"><span class="subject-icon">🌿</span><div><strong>Environmental Studies</strong> — Explore nature, seasons, living things through hands-on activities outdoors.</div></li>
+          <li class="subject-item"><span class="subject-icon">🎨</span><div><strong>Visual Arts & Crafts</strong> — Drawing, building, creating with hands. Considered as important as math.</div></li>
+          <li class="subject-item"><span class="subject-icon">🎵</span><div><strong>Music</strong> — Singing, rhythms, listening — built into every school week from Grade 1.</div></li>
+          <li class="subject-item"><span class="subject-icon">🏃</span><div><strong>Physical Education</strong> — Mandatory outdoor PE every single day. 15-minute outdoor breaks every hour.</div></li>
+          <li class="subject-item"><span class="subject-icon">👫</span><div><strong>Social & Emotional Skills</strong> — How to work in groups, express feelings, resolve disagreements. Formally taught.</div></li>
+          <li class="subject-item"><span class="subject-icon">🚌</span><div><strong>Life Skills (Japan)</strong> — Bus manners, road safety, how to greet adults, how to clean your classroom, taking turns.</div></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag good">✅ Zero exams until Grade 9</span>
+          <span class="tag good">✅ No homework in early grades</span>
+          <span class="tag good">✅ 75-min outdoor play per day</span>
+          <span class="tag good">✅ Same teacher for 6 years</span>
+        </div>
+        <div class="wow-fact good">💡 Japan's Grade 1 curriculum actually includes: how to bow correctly, how to eat school lunch together, how to clean the classroom, how to line up — teaching community and responsibility before academics.</div>
+        <div class="fact-box world">Singapore Grade 1 focuses on mother tongue, English, and math — but through inquiry and games, with no high-stakes testing until Grade 6.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLASS 2 -->
+  <div class="class-block" id="class2">
+    <div class="class-header" onclick="toggle('class2')">
+      <div class="class-num">
+        <span class="grade-label">Class</span>
+        <span class="grade-n">2</span>
+        <span class="age-label">Age 7–8</span>
+      </div>
+      <div class="class-header-col bd-col">
+        <div class="col-flag bd"><span class="flag">🇧🇩</span> Bangladesh</div>
+        <span class="col-preview">Same 4 subjects, exams every term</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="class-header-col world-col">
+        <div class="col-flag world"><span class="flag">🌍</span> Finland / Singapore / Japan</div>
+        <span class="col-preview">Reading for fun, science curiosity, teamwork</span>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="class-body">
+      <div class="class-body-spacer"></div>
+      <div class="class-col bd-body">
+        <div class="col-section-title bd">🇧🇩 Bangladesh — Class 2</div>
+        <ul class="subject-list">
+          <li class="subject-item"><span class="subject-icon">📚</span><div><strong>Bangla</strong> — Longer passages, more grammar. Students expected to write dictation from memory.</div></li>
+          <li class="subject-item"><span class="subject-icon">🔤</span><div><strong>English</strong> — Sentences, short paragraphs. Still mostly rote-based.</div></li>
+          <li class="subject-item"><span class="subject-icon">🔢</span><div><strong>Math</strong> — Two-digit operations, basic shapes. Drill-heavy.</div></li>
+          <li class="subject-item"><span class="subject-icon">🕌</span><div><strong>Religion</strong> — More memorization of religious text.</div></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag bad">📝 Mid-term + final exams</span>
+          <span class="tag bad">📓 Separate notebook per subject</span>
+          <span class="tag bad">🏃 No dedicated PE time</span>
+          <span class="tag bad">🎨 No arts or creativity</span>
+        </div>
+        <div class="wow-fact bad">⚠️ A Class 2 student in Bangladesh can carry a bag weighing 4–6 kg — roughly 30% of their body weight. Medical guidelines say max 10%.</div>
+      </div>
+      <div class="class-col world-body">
+        <div class="col-section-title world">🌍 Finland — Grade 2</div>
+        <ul class="subject-list">
+          <li class="subject-item"><span class="subject-icon">📖</span><div><strong>Reading & Literature</strong> — Reading for joy introduced. Children choose books they want to read. Library time built in.</div></li>
+          <li class="subject-item"><span class="subject-icon">🧮</span><div><strong>Math (via games)</strong> — Number sense, patterns, measurement through physical games and manipulatives.</div></li>
+          <li class="subject-item"><span class="subject-icon">🌱</span><div><strong>Environmental Studies</strong> — Seasons, plants, animals — learned by going outside and observing.</div></li>
+          <li class="subject-item"><span class="subject-icon">🎭</span><div><strong>Drama & Storytelling</strong> — Children act out stories. Builds confidence and language simultaneously.</div></li>
+          <li class="subject-item"><span class="subject-icon">🤝</span><div><strong>Collaborative Projects</strong> — Small group work where children solve problems together. No solo competition.</div></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag good">✅ Descriptive, not graded assessment</span>
+          <span class="tag good">✅ Books stay at school (no heavy bag)</span>
+          <span class="tag good">✅ Free school lunch daily</span>
+        </div>
+        <div class="wow-fact good">💡 In Finland, assessments in Grades 1–3 are only descriptive — teachers write narrative feedback. No numbers or grades until Grade 4. This removes fear of failure early on.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLASS 3 -->
+  <div class="class-block" id="class3">
+    <div class="class-header" onclick="toggle('class3')">
+      <div class="class-num">
+        <span class="grade-label">Class</span>
+        <span class="grade-n">3</span>
+        <span class="age-label">Age 8–9</span>
+      </div>
+      <div class="class-header-col bd-col">
+        <div class="col-flag bd"><span class="flag">🇧🇩</span> Bangladesh</div>
+        <span class="col-preview">6 books now, including Science & Social Studies</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="class-header-col world-col">
+        <div class="col-flag world"><span class="flag">🌍</span> Finland / Singapore / Japan</div>
+        <span class="col-preview">Foreign language begins, science projects, art</span>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="class-body">
+      <div class="class-body-spacer"></div>
+      <div class="class-col bd-body">
+        <div class="col-section-title bd">🇧🇩 Bangladesh — Class 3</div>
+        <ul class="subject-list">
+          <li class="subject-item"><span class="subject-icon">📚</span><div><strong>Bangla</strong> — Poetry analysis expected. Short essays written from memorized templates.</div></li>
+          <li class="subject-item"><span class="subject-icon">🔤</span><div><strong>English</strong> — Grammar rules, fill-in-the-blank exercises dominate.</div></li>
+          <li class="subject-item"><span class="subject-icon">🔢</span><div><strong>Math</strong> — Multiplication, division, fractions introduced.</div></li>
+          <li class="subject-item"><span class="subject-icon">🔬</span><div><strong>Poribesh Porichiti (Environmental Studies)</strong> — Covers basic hygiene, animals, plants. Mostly read-and-memorize.</div></li>
+          <li class="subject-item"><span class="subject-icon">🗺️</span><div><strong>Bangladesh & Global Studies</strong> — Maps, Bangladesh history. Heavily factual: dates, names, definitions to memorize.</div></li>
+          <li class="subject-item"><span class="subject-icon">🕌</span><div><strong>Religion</strong> — Continues.</div></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag bad">📚 6 books total</span>
+          <span class="tag bad">😤 Science = reading, not doing</span>
+          <span class="tag bad">📝 Annual school exam + scholarship prep</span>
+          <span class="tag bad">❌ No second language</span>
+        </div>
+        <div class="wow-fact bad">⚠️ "Science" in Bangladesh Class 3 requires students to memorize definitions of photosynthesis, parts of a flower, etc. — without ever doing a single experiment.</div>
+      </div>
+      <div class="class-col world-body">
+        <div class="col-section-title world">🌍 Finland — Grade 3</div>
+        <ul class="subject-list">
+          <li class="subject-item"><span class="subject-icon">🗣️</span><div><strong>Second Foreign Language begins (A2)</strong> — English or another language starts at Grade 3 through games and conversation, not grammar drills.</div></li>
+          <li class="subject-item"><span class="subject-icon">🔬</span><div><strong>Science (Hands-On)</strong> — Grow plants, observe insects, conduct simple experiments. Science is DONE, not READ.</div></li>
+          <li class="subject-item"><span class="subject-icon">🏔️</span><div><strong>Geography through Experience</strong> — Map-making, local nature walks, weather observation journals.</div></li>
+          <li class="subject-item"><span class="subject-icon">🖥️</span><div><strong>Programming Basics (Singapore/Finland)</strong> — Scratch programming introduced. Logical thinking through coding games.</div></li>
+          <li class="subject-item"><span class="subject-icon">🧶</span><div><strong>Crafts (Käsityö)</strong> — Woodworking, textiles, making real objects with tools. Gender-neutral. Develops patience and problem-solving.</div></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag good">✅ Science = experiments</span>
+          <span class="tag good">✅ Coding starts at Grade 3</span>
+          <span class="tag good">✅ Foreign language via conversation</span>
+          <span class="tag good">✅ Still no grades (descriptive only)</span>
+        </div>
+        <div class="wow-fact good">💡 In Japan, Grade 3 students participate in "Integrated Studies" — a cross-subject project where they might spend 3 weeks studying rice farming, including visiting a farm, cooking rice, and writing about it.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLASS 4 -->
+  <div class="class-block" id="class4">
+    <div class="class-header" onclick="toggle('class4')">
+      <div class="class-num">
+        <span class="grade-label">Class</span>
+        <span class="grade-n">4</span>
+        <span class="age-label">Age 9–10</span>
+      </div>
+      <div class="class-header-col bd-col">
+        <div class="col-flag bd"><span class="flag">🇧🇩</span> Bangladesh</div>
+        <span class="col-preview">Scholarship exam pressure begins</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="class-header-col world-col">
+        <div class="col-flag world"><span class="flag">🌍</span> Finland / Singapore / Japan</div>
+        <span class="col-preview">History, social studies, deeper thinking</span>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="class-body">
+      <div class="class-body-spacer"></div>
+      <div class="class-col bd-body">
+        <div class="col-section-title bd">🇧🇩 Bangladesh — Class 4</div>
+        <ul class="subject-list">
+          <li class="subject-item"><span class="subject-icon">📚</span><div><strong>Bangla</strong> — Complex poetry, letter writing format (memorized templates).</div></li>
+          <li class="subject-item"><span class="subject-icon">🔤</span><div><strong>English</strong> — Tense rules, comprehension passages. Mostly grammar drills.</div></li>
+          <li class="subject-item"><span class="subject-icon">🔢</span><div><strong>Math</strong> — Fractions, decimals, percentage basics. Heavy problem sets.</div></li>
+          <li class="subject-item"><span class="subject-icon">🔬</span><div><strong>Science</strong> — More definitions to memorize: body organs, simple machines, weather.</div></li>
+          <li class="subject-item"><span class="subject-icon">🗺️</span><div><strong>Bangladesh & Global Studies</strong> — National heroes, liberation war, geography facts.</div></li>
+          <li class="subject-item"><span class="subject-icon">🕌</span><div><strong>Religion</strong> — Longer passages, more memorization of prayers/verses.</div></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag bad">🏆 Scholarship exam prep starts</span>
+          <span class="tag bad">📝 Coaching center culture peaks</span>
+          <span class="tag bad">😰 Weekend exams become normal</span>
+          <span class="tag bad">❌ No physical education timetabled</span>
+        </div>
+        <div class="wow-fact bad">⚠️ Parents now routinely pull children from school on Fridays to attend weekend coaching. The coaching center schedule often matters more than the actual school.</div>
+      </div>
+      <div class="class-col world-body">
+        <div class="col-section-title world">🌍 Finland — Grade 4</div>
+        <ul class="subject-list">
+          <li class="subject-item"><span class="subject-icon">📜</span><div><strong>History Begins</strong> — Finnish history through stories and timelines, not lists. Children debate historical decisions.</div></li>
+          <li class="subject-item"><span class="subject-icon">🏙️</span><div><strong>Social Studies</strong> — Community roles, local government, civic responsibility. Field trips to local government offices.</div></li>
+          <li class="subject-item"><span class="subject-icon">🏠</span><div><strong>Home Economics (Japan, Grade 5)</strong> — Students cook simple meals, sew basic items, manage household tasks. Practical life skills.</div></li>
+          <li class="subject-item"><span class="subject-icon">🧠</span><div><strong>Guided Research Projects</strong> — Children pick a topic, research it across subjects, and present to classmates. Develops curiosity and self-direction.</div></li>
+          <li class="subject-item"><span class="subject-icon">💻</span><div><strong>Digital Literacy</strong> — Using internet safely, creating simple digital presentations, basic spreadsheets.</div></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag good">✅ Numerical grades begin at Grade 4 (not earlier)</span>
+          <span class="tag good">✅ Home economics for all genders</span>
+          <span class="tag good">✅ Debate and discussion in class</span>
+        </div>
+        <div class="wow-fact good">💡 In Singapore's Grade 4, children begin "Character and Citizenship Education" — a formal subject covering values, identity, community, and ethics. It's graded and taken seriously.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLASS 5 -->
+  <div class="class-block" id="class5">
+    <div class="class-header" onclick="toggle('class5')">
+      <div class="class-num">
+        <span class="grade-label">Class</span>
+        <span class="grade-n">5</span>
+        <span class="age-label">Age 10–11</span>
+      </div>
+      <div class="class-header-col bd-col">
+        <div class="col-flag bd"><span class="flag">🇧🇩</span> Bangladesh</div>
+        <span class="col-preview">PECE abolished (2024), but scholarship exam returning 2025</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="class-header-col world-col">
+        <div class="col-flag world"><span class="flag">🌍</span> Finland / Singapore / Japan</div>
+        <span class="col-preview">Project work, music, cooking, debate</span>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="class-body">
+      <div class="class-body-spacer"></div>
+      <div class="class-col bd-body">
+        <div class="col-section-title bd">🇧🇩 Bangladesh — Class 5</div>
+        <ul class="subject-list">
+          <li class="subject-item"><span class="subject-icon">📚</span><div><strong>Bangla</strong> — Passage-based comprehension and essays. All prep for PECE exam.</div></li>
+          <li class="subject-item"><span class="subject-icon">🔤</span><div><strong>English</strong> — MCQ grammar, comprehension. Exam format taught more than language.</div></li>
+          <li class="subject-item"><span class="subject-icon">🔢</span><div><strong>Math</strong> — Word problems, area, perimeter, speed-distance-time.</div></li>
+          <li class="subject-item"><span class="subject-icon">🔬</span><div><strong>Science</strong> — Digestive system, food chain, matter states — all memorize-based.</div></li>
+          <li class="subject-item"><span class="subject-icon">🗺️</span><div><strong>Bangladesh & Global Studies</strong> — Liberation War, Asian geography, famous personalities — names and dates.</div></li>
+          <li class="subject-item"><span class="subject-icon">🕌</span><div><strong>Religion</strong> — Continues.</div></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag neutral">✅ PECE/PSC national exam abolished from 2024</span>
+          <span class="tag neutral">⚠️ Scholarship-based exam returning 2025</span>
+          <span class="tag bad">❌ No art, music, or PE in schedule</span>
+          <span class="tag bad">😰 Only 33% achieve math proficiency</span>
+        </div>
+        <div class="wow-fact bad">⚠️ The Primary Education Completion Exam (PECE/PSC) ran from 2009 to 2023, putting millions of 10-year-olds through a national public exam. It was abolished from 2024. However, the interim government announced in late 2024 that a scholarship-based exam for Class 5 will return from 2025 — lighter in scope, but the exam pressure culture it created persists. 67% of Class 5 students still can't pass basic math.</div>
+      </div>
+      <div class="class-col world-body">
+        <div class="col-section-title world">🌍 Finland — Grade 5</div>
+        <ul class="subject-list">
+          <li class="subject-item"><span class="subject-icon">🌡️</span><div><strong>Biology & Physics</strong> — Simple experiments: density, magnetism, plant biology. Students form hypotheses and test them.</div></li>
+          <li class="subject-item"><span class="subject-icon">🍳</span><div><strong>Home Economics (Kotitalous)</strong> — Cooking real meals, cleaning, budgeting basics. Builds self-sufficiency.</div></li>
+          <li class="subject-item"><span class="subject-icon">🎼</span><div><strong>Music (Instrument)</strong> — Every child learns an instrument or practices singing in a choir.</div></li>
+          <li class="subject-item"><span class="subject-icon">🤸</span><div><strong>Physical Education</strong> — Skiing, swimming (pool access provided), gymnastics, team sports. Multiple days a week.</div></li>
+          <li class="subject-item"><span class="subject-icon">🌍</span><div><strong>Integrated Project (Japan: "Sogo Gakushu")</strong> — Students choose a real-world problem in their town and work in teams to research and present a solution.</div></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag good">✅ No national exam at Grade 5</span>
+          <span class="tag good">✅ Music instrument for every child</span>
+          <span class="tag good">✅ Real cooking and life skills</span>
+          <span class="tag good">✅ Swimming lessons mandatory (Finland)</span>
+        </div>
+        <div class="wow-fact good">💡 In Japan, the end of Grade 5 marks the first time students do a joint community project — they might organize a school festival or design a neighborhood improvement. They learn leadership by doing.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLASS 6 -->
+  <div class="class-block" id="class6">
+    <div class="class-header" onclick="toggle('class6')">
+      <div class="class-num">
+        <span class="grade-label">Class</span>
+        <span class="grade-n">6</span>
+        <span class="age-label">Age 11–12</span>
+      </div>
+      <div class="class-header-col bd-col">
+        <div class="col-flag bd"><span class="flag">🇧🇩</span> Bangladesh</div>
+        <span class="col-preview">14 books. Bag weighs more than the child</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="class-header-col world-col">
+        <div class="col-flag world"><span class="flag">🌍</span> Finland / Singapore / Japan</div>
+        <span class="col-preview">Subject teachers, ethics, second language deepens</span>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="class-body">
+      <div class="class-body-spacer"></div>
+      <div class="class-col bd-body">
+        <div class="col-section-title bd">🇧🇩 Bangladesh — Class 6</div>
+        <ul class="subject-list">
+          <li class="subject-item"><span class="subject-icon">📚</span><div><strong>Bangla (1st & 2nd paper)</strong> — Split into two subjects. Two books, double the exam weight.</div></li>
+          <li class="subject-item"><span class="subject-icon">🔤</span><div><strong>English (1st & 2nd paper)</strong> — Same split. Grammar + composition books separate.</div></li>
+          <li class="subject-item"><span class="subject-icon">🔢</span><div><strong>Mathematics (Gonit)</strong> — Algebra introduced. Equations, geometry, ratio-proportion.</div></li>
+          <li class="subject-item"><span class="subject-icon">🔬</span><div><strong>General Science (Biggyan)</strong> — Physics, chemistry, biology merged into one. Still mostly read-and-memorize.</div></li>
+          <li class="subject-item"><span class="subject-icon">🗺️</span><div><strong>Bangladesh & Global Studies (BGS)</strong> — History, geography, civics combined.</div></li>
+          <li class="subject-item"><span class="subject-icon">🕌</span><div><strong>Islam & Moral Education</strong></div></li>
+          <li class="subject-item"><span class="subject-icon">🖥️</span><div><strong>ICT</strong> — Theory-based. Computer basics, MS Office definitions. Rarely hands-on due to lack of computers.</div></li>
+          <li class="subject-item"><span class="subject-icon">🎨</span><div><strong>Art & Crafts (on paper)</strong> — Drawing patterns, technically graded. Low priority in practice.</div></li>
+          <li class="subject-item"><span class="subject-icon">🏃</span><div><strong>Physical Education</strong> — On paper. Rarely happens in most schools due to lack of space.</div></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag bad">📚 14 books, 13 subjects</span>
+          <span class="tag bad">🎒 Bag weight ~5–7 kg</span>
+          <span class="tag bad">💻 ICT theory, no computers</span>
+          <span class="tag bad">🏃 PE exists on paper only</span>
+        </div>
+        <div class="wow-fact bad">⚠️ A Class 6 student in Bangladesh studies 13–14 subjects simultaneously. For context, a Finnish Grade 7 student studies 10 subjects — with actual labs, working computers, and PE fields.</div>
+      </div>
+      <div class="class-col world-body">
+        <div class="col-section-title world">🌍 Finland — Grade 7 (equivalent secondary transition)</div>
+        <ul class="subject-list">
+          <li class="subject-item"><span class="subject-icon">🧪</span><div><strong>Biology</strong> — Cells, ecosystems, human body studied with actual microscopes and lab work.</div></li>
+          <li class="subject-item"><span class="subject-icon">⚗️</span><div><strong>Chemistry</strong> — Simple chemical reactions done in school labs.</div></li>
+          <li class="subject-item"><span class="subject-icon">⚡</span><div><strong>Physics</strong> — Force, electricity, light experiments with equipment.</div></li>
+          <li class="subject-item"><span class="subject-icon">🌐</span><div><strong>Ethics & Worldviews</strong> — Non-religious ethics class for students who don't attend religion class. All perspectives respected.</div></li>
+          <li class="subject-item"><span class="subject-icon">🏡</span><div><strong>Home Economics</strong> — Students cook meals, do laundry simulation, budget household expenses.</div></li>
+          <li class="subject-item"><span class="subject-icon">🗣️</span><div><strong>3rd Language Option</strong> — Can choose German, French, Russian, Spanish.</div></li>
+          <li class="subject-item"><span class="subject-icon">💻</span><div><strong>ICT (Actual Computers)</strong> — Coding projects, digital creation, real internet research skills.</div></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag good">✅ Real lab science</span>
+          <span class="tag good">✅ Cooking & life skills</span>
+          <span class="tag good">✅ 3rd language option</span>
+          <span class="tag good">✅ Counseling & wellbeing support</span>
+        </div>
+        <div class="wow-fact good">💡 In Singapore, from Grade 6, students have access to "Learning Journeys" — mandatory field trips to museums, tech companies, nature reserves, and factories that connect classroom learning to real life.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLASS 7 -->
+  <div class="class-block" id="class7">
+    <div class="class-header" onclick="toggle('class7')">
+      <div class="class-num">
+        <span class="grade-label">Class</span>
+        <span class="grade-n">7</span>
+        <span class="age-label">Age 12–13</span>
+      </div>
+      <div class="class-header-col bd-col">
+        <div class="col-flag bd"><span class="flag">🇧🇩</span> Bangladesh</div>
+        <span class="col-preview">JSC exam prep begins, coaching doubles</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="class-header-col world-col">
+        <div class="col-flag world"><span class="flag">🌍</span> Finland / Singapore / Japan</div>
+        <span class="col-preview">Entrepreneurship, mental health, debate</span>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="class-body">
+      <div class="class-body-spacer"></div>
+      <div class="class-col bd-body">
+        <div class="col-section-title bd">🇧🇩 Bangladesh — Class 7</div>
+        <ul class="subject-list">
+          <li class="subject-item"><span class="subject-icon">📚</span><div><strong>Same 13 subjects</strong> — Syllabus expands. More content, same rote approach.</div></li>
+          <li class="subject-item"><span class="subject-icon">📐</span><div><strong>Math</strong> — Geometry proofs, linear equations. No calculators allowed — purely mental arithmetic stressed.</div></li>
+          <li class="subject-item"><span class="subject-icon">🔬</span><div><strong>Science</strong> — Atomic structure, photosynthesis, human reproduction — all theory. Students who ask questions are often told to "just memorize."</div></li>
+          <li class="subject-item"><span class="subject-icon">🏛️</span><div><strong>History</strong> — Ancient civilization, Mughal empire, colonial period — focused on dates and names, not causes and effects.</div></li>
+          <li class="subject-item"><span class="subject-icon">💰</span><div><strong>Home Economics (Girls only)</strong> — Cooking, sewing — taught only to female students. Boys have agriculture instead.</div></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag bad">🚨 JSC exam prep dominating</span>
+          <span class="tag bad">⚧️ Gender-segregated subjects</span>
+          <span class="tag bad">🧠 Critical thinking absent</span>
+          <span class="tag bad">😔 Mental health support: none</span>
+        </div>
+        <div class="wow-fact bad">⚠️ Home economics is taught only to girls in Bangladesh. Boys are never taught to cook, clean, or manage household finances in the formal curriculum. This reinforces harmful gender roles from age 12.</div>
+      </div>
+      <div class="class-col world-body">
+        <div class="col-section-title world">🌍 Finland — Grade 8</div>
+        <ul class="subject-list">
+          <li class="subject-item"><span class="subject-icon">💡</span><div><strong>Entrepreneurship Education</strong> — Students run mini-businesses in school. They create products, handle money, face real problems. Failure is part of learning.</div></li>
+          <li class="subject-item"><span class="subject-icon">🧠</span><div><strong>Health Education (Terveystieto)</strong> — Mental health, puberty, relationships, peer pressure, nutrition. Formal dedicated subject.</div></li>
+          <li class="subject-item"><span class="subject-icon">🤝</span><div><strong>Home Economics (All genders)</strong> — Cooking, cleaning, sewing, budgeting — mandatory for ALL students regardless of gender.</div></li>
+          <li class="subject-item"><span class="subject-icon">📊</span><div><strong>Statistics & Data Literacy</strong> — Reading graphs, evaluating news sources, understanding probability through real datasets.</div></li>
+          <li class="subject-item"><span class="subject-icon">🌏</span><div><strong>Global Citizenship</strong> — Climate change, human rights, sustainability — debated and analyzed, not just memorized.</div></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag good">✅ Mental health as a subject</span>
+          <span class="tag good">✅ Entrepreneurship in school</span>
+          <span class="tag good">✅ Gender-equal home economics</span>
+          <span class="tag good">✅ Media literacy taught formally</span>
+        </div>
+        <div class="wow-fact good">💡 Japan's "tokkatsu" system gives students responsibility for cleaning their own classrooms, cafeteria, and school grounds daily. No janitors during school hours — students learn civic responsibility through action.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLASS 8 -->
+  <div class="class-block" id="class8">
+    <div class="class-header" onclick="toggle('class8')">
+      <div class="class-num">
+        <span class="grade-label">Class</span>
+        <span class="grade-n">8</span>
+        <span class="age-label">Age 13–14</span>
+      </div>
+      <div class="class-header-col bd-col">
+        <div class="col-flag bd"><span class="flag">🇧🇩</span> Bangladesh</div>
+        <span class="col-preview">JSC abolished (last 2019), but exam culture lingers on</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="class-header-col world-col">
+        <div class="col-flag world"><span class="flag">🌍</span> Finland / Singapore / Japan</div>
+        <span class="col-preview">Optional subjects, career exploration, projects</span>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="class-body">
+      <div class="class-body-spacer"></div>
+      <div class="class-col bd-body">
+        <div class="col-section-title bd">🇧🇩 Bangladesh — Class 8</div>
+        <ul class="subject-list">
+          <li class="subject-item"><span class="subject-icon">📋</span><div><strong>JSC Exam Year</strong> — The entire academic year is effectively exam preparation. Teachers rush through content to "cover syllabus."</div></li>
+          <li class="subject-item"><span class="subject-icon">📚</span><div><strong>Same 13–14 subjects</strong> — No electives. Every student studies identical content regardless of interest or strength.</div></li>
+          <li class="subject-item"><span class="subject-icon">🔬</span><div><strong>Science</strong> — Waves, electricity, acid-base chemistry — all theoretical. Lab work is optional and often skipped.</div></li>
+          <li class="subject-item"><span class="subject-icon">🌍</span><div><strong>Geography</strong> — Population, resources, climate — learn definitions by heart.</div></li>
+          <li class="subject-item"><span class="subject-icon">💰</span><div><strong>Economics basics</strong> — Very surface level, factual.</div></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag neutral">✅ JSC permanently abolished (last held 2019)</span>
+          <span class="tag bad">❌ Zero elective subjects</span>
+          <span class="tag bad">🔬 Lab work skipped</span>
+          <span class="tag bad">🕐 Curriculum rushed</span>
+        </div>
+        <div class="wow-fact bad">⚠️ The JSC exam was officially and permanently scrapped — it was last held in 2019, skipped due to COVID in 2020–2021, and formally abolished in 2022. Class 8 students now get school-based certificates instead. However, the <em>culture</em> of exam obsession the JSC created — coaching centers, guide books, rote prep — persists even without the exam itself.</div>
+      </div>
+      <div class="class-col world-body">
+        <div class="col-section-title world">🌍 Finland — Grade 8</div>
+        <ul class="subject-list">
+          <li class="subject-item"><span class="subject-icon">🎯</span><div><strong>Guidance Counseling</strong> — Dedicated class for understanding one's own strengths, exploring career paths, and making choices. A school counselor meets every student.</div></li>
+          <li class="subject-item"><span class="subject-icon">🔧</span><div><strong>Optional Vocational Subjects</strong> — Students can choose: more art, more music, more tech, or begin a vocational specialty.</div></li>
+          <li class="subject-item"><span class="subject-icon">🧫</span><div><strong>Real Lab Science</strong> — Chemistry experiments with real compounds. Biology dissections. Physics with actual equipment.</div></li>
+          <li class="subject-item"><span class="subject-icon">📣</span><div><strong>Debate & Rhetoric</strong> — Formal debate clubs and classroom discussions on current events are embedded in language classes.</div></li>
+          <li class="subject-item"><span class="subject-icon">🖥️</span><div><strong>Advanced ICT Projects</strong> — Creating apps, websites, digital art. Students use real tools like Python, Scratch, or similar.</div></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag good">✅ Career counselor for every student</span>
+          <span class="tag good">✅ Elective subjects available</span>
+          <span class="tag good">✅ No public exam at this stage</span>
+          <span class="tag good">✅ Real lab experiments</span>
+        </div>
+        <div class="wow-fact good">💡 In Singapore, Grade 8 students begin subject-based banding — they can take different levels (express/normal) in different subjects. A student might be advanced in math but normal in language. Learning is personalized, not one-size-fits-all.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLASS 9 -->
+  <div class="class-block" id="class9">
+    <div class="class-header" onclick="toggle('class9')">
+      <div class="class-num">
+        <span class="grade-label">Class</span>
+        <span class="grade-n">9</span>
+        <span class="age-label">Age 14–15</span>
+      </div>
+      <div class="class-header-col bd-col">
+        <div class="col-flag bd"><span class="flag">🇧🇩</span> Bangladesh</div>
+        <span class="col-preview">Stream selection at 14. Science/Commerce/Arts locked in</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="class-header-col world-col">
+        <div class="col-flag world"><span class="flag">🌍</span> Finland / Singapore / Japan</div>
+        <span class="col-preview">Flexible specialization, internships, civic education</span>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="class-body">
+      <div class="class-body-spacer"></div>
+      <div class="class-col bd-body">
+        <div class="col-section-title bd">🇧🇩 Bangladesh — Class 9</div>
+        <ul class="subject-list">
+          <li class="subject-item"><span class="subject-icon">🔀</span><div><strong>Stream Selected: Science / Commerce / Humanities</strong> — At age 14, students must choose their entire academic trajectory. This decision is largely permanent and family-driven, not student-driven.</div></li>
+          <li class="subject-item"><span class="subject-icon">⚛️</span><div><strong>Science Stream</strong> — Physics, Chemistry, Biology, Higher Math. Very content-heavy. Zero experiments in most schools.</div></li>
+          <li class="subject-item"><span class="subject-icon">💼</span><div><strong>Commerce Stream</strong> — Accounting, Business, Finance. Memorize definitions and formulas.</div></li>
+          <li class="subject-item"><span class="subject-icon">📖</span><div><strong>Humanities Stream</strong> — History, Civics, Economics, Geography. Considered "inferior" by families — social stigma real.</div></li>
+          <li class="subject-item"><span class="subject-icon">📋</span><div><strong>Compulsory: Bangla, English, Math, Religion, ICT</strong> — Same for all streams. 15 books total for science students.</div></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag bad">⚠️ Permanent stream at 14</span>
+          <span class="tag bad">😔 Arts stream = social shame</span>
+          <span class="tag bad">🔬 Science = memorize, not experiment</span>
+          <span class="tag bad">📚 15 books simultaneously</span>
+        </div>
+        <div class="wow-fact bad">⚠️ Choosing Humanities in Bangladesh carries a social stigma. Parents pressure children toward Science — regardless of the child's ability or interest. This creates stress, poor performance, and career mismatch.</div>
+      </div>
+      <div class="class-col world-body">
+        <div class="col-section-title world">🌍 Finland — Grade 9 (Final Comprehensive School Year)</div>
+        <ul class="subject-list">
+          <li class="subject-item"><span class="subject-icon">🗺️</span><div><strong>Work Orientation (TET)</strong> — Every student does a mandatory 1–2 week internship at a real workplace. They experience actual jobs before choosing their path.</div></li>
+          <li class="subject-item"><span class="subject-icon">🔭</span><div><strong>Advanced Science</strong> — Full experimental lab work. Students design their own experiments and write lab reports.</div></li>
+          <li class="subject-item"><span class="subject-icon">🏛️</span><div><strong>Civics & Democracy</strong> — Students participate in school council elections, analyze laws, visit parliament. Active citizenship learned by doing.</div></li>
+          <li class="subject-item"><span class="subject-icon">🎨</span><div><strong>Elective Portfolio</strong> — Students build a portfolio of creative or academic work that can be presented to upper secondary schools.</div></li>
+          <li class="subject-item"><span class="subject-icon">🧘</span><div><strong>Mental Health & Wellbeing</strong> — School health nurse + psychologist available. Formal discussions on stress management.</div></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag good">✅ Real workplace internship</span>
+          <span class="tag good">✅ No forced stream at 14</span>
+          <span class="tag good">✅ Portfolio-based assessment option</span>
+          <span class="tag good">✅ School psychologist available</span>
+        </div>
+        <div class="wow-fact good">💡 In Finland, Grade 9 is also when the ONLY national standardized test approaches (Matriculation Exam) — but it's TWO years away, for the end of upper secondary. There is no stress at Grade 9 about public exams.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLASS 10 -->
+  <div class="class-block" id="class10">
+    <div class="class-header" onclick="toggle('class10')">
+      <div class="class-num">
+        <span class="grade-label">Class</span>
+        <span class="grade-n">10</span>
+        <span class="age-label">Age 15–16</span>
+      </div>
+      <div class="class-header-col bd-col">
+        <div class="col-flag bd"><span class="flag">🇧🇩</span> Bangladesh</div>
+        <span class="col-preview">SSC — 10 subjects, 3-hour papers, entire future at stake</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="class-header-col world-col">
+        <div class="col-flag world"><span class="flag">🌍</span> Finland / Singapore / Japan</div>
+        <span class="col-preview">Upper secondary begins — chosen path, real projects</span>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="class-body">
+      <div class="class-body-spacer"></div>
+      <div class="class-col bd-body">
+        <div class="col-section-title bd">🇧🇩 Bangladesh — Class 10</div>
+        <ul class="subject-list">
+          <li class="subject-item"><span class="subject-icon">🚨</span><div><strong>SSC Examination Year</strong> — The Secondary School Certificate is written across 10 subject papers over 2–3 weeks. This single exam determines access to colleges and career pathways.</div></li>
+          <li class="subject-item"><span class="subject-icon">📚</span><div><strong>Same textbooks as Class 9</strong> — Classes 9 and 10 have identical books. The 2-year period is pure exam preparation.</div></li>
+          <li class="subject-item"><span class="subject-icon">🏆</span><div><strong>A+ Culture</strong> — "Golden GPA" in all 10 subjects is the cultural goal. Students with A in some subjects are considered failures by family and community.</div></li>
+          <li class="subject-item"><span class="subject-icon">📓</span><div><strong>Model Question Obsession</strong> — Students memorize suggested answers from commercial "Guide Books" (নোট বই) rather than actual learning. Teachers encourage this.</div></li>
+          <li class="subject-item"><span class="subject-icon">💔</span><div><strong>Mental Health</strong> — No formal support. Student suicide around SSC/HSC results is a documented, recurring crisis in Bangladesh.</div></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag bad">🚨 10-paper SSC at 15</span>
+          <span class="tag bad">😰 2 years of exam prep only</span>
+          <span class="tag bad">📓 Guide books replace textbooks</span>
+          <span class="tag bad">💔 Mental health crisis: no support</span>
+          <span class="tag bad">❌ No creative/project work</span>
+        </div>
+        <div class="wow-fact bad">⚠️ Each year after SSC and HSC results, Bangladeshi newspapers report student suicides linked to exam results. The entire 15-year education journey is funnelled into a few hours of paper-based exams — with no portfolio, no project, no internship considered.</div>
+      </div>
+      <div class="class-col world-body">
+        <div class="col-section-title world">🌍 Finland / Singapore / Japan — Upper Secondary Year 1</div>
+        <ul class="subject-list">
+          <li class="subject-item"><span class="subject-icon">📐</span><div><strong>Advanced Subject Specialization</strong> — Students have CHOSEN their preferred subjects. Deep learning begins in areas of genuine interest and strength.</div></li>
+          <li class="subject-item"><span class="subject-icon">🧪</span><div><strong>Independent Research Project</strong> — In Finland, students must complete a personal research project (written thesis + oral presentation) before graduating upper secondary. This is graded and taken seriously.</div></li>
+          <li class="subject-item"><span class="subject-icon">🌐</span><div><strong>International Programs (Singapore IB)</strong> — Top schools offer International Baccalaureate — globally recognized, portfolio-based, with no single do-or-die exam.</div></li>
+          <li class="subject-item"><span class="subject-icon">🏭</span><div><strong>Vocational Pathways (Equal Status)</strong> — In Finland, vocational education at 16 carries the SAME social status as academic paths. Students become chefs, engineers, or coders without shame.</div></li>
+          <li class="subject-item"><span class="subject-icon">🧘</span><div><strong>Wellbeing Programs</strong> — School nurse, psychologist, peer counseling. Stress management formally integrated into school culture.</div></li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag good">✅ Research thesis required</span>
+          <span class="tag good">✅ Vocational = academic (equal respect)</span>
+          <span class="tag good">✅ No single make-or-break exam</span>
+          <span class="tag good">✅ Mental health professionals in school</span>
+        </div>
+        <div class="wow-fact good">💡 South Korea's CSAT (like SSC) is one exam — high pressure, yes — but it's balanced by 12 years of well-resourced schooling including arts, sports, clubs, and a robust school counseling system. Bangladesh has the pressure without the support.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- BIG CONTRAST: SCHOOL EXPERIENCE -->
+<div class="contrast-section">
+  <div class="section-header" style="padding-bottom: 32px;">
+    <div class="section-title">Beyond Curriculum: The Day-to-Day School Experience</div>
+    <div class="section-desc">What does an average school day actually feel like for a child?</div>
+  </div>
+  <div class="contrast-grid">
+    <div class="contrast-card bd-card">
+      <div class="contrast-card-title bd">🇧🇩 A Bangladeshi Student's Day</div>
+      <div class="contrast-card-sub">What it actually looks like</div>
+      <div class="vs-item">
+        <span class="vs-icon">🌅</span>
+        <div><div class="vs-label">Morning</div><div class="vs-desc">Wake at 6 AM. Put on uniform. Carry 5–7 kg school bag. Rush to school for 7:30 AM assembly where children stand in lines and recite prayers.</div></div>
+      </div>
+      <div class="vs-item">
+        <span class="vs-icon">📋</span>
+        <div><div class="vs-label">Class Time</div><div class="vs-desc">Teacher reads from book. Students copy into notebooks. No discussion, no questions. Silence is discipline. Correct answers = repeating the book word-for-word.</div></div>
+      </div>
+      <div class="vs-item">
+        <span class="vs-icon">🏠</span>
+        <div><div class="vs-label">After School</div><div class="vs-desc">Coaching center 3–6 PM. Homework from school + coaching. Study until 10 PM or midnight before exams. No free play time. No reading for fun.</div></div>
+      </div>
+      <div class="vs-item">
+        <span class="vs-icon">📝</span>
+        <div><div class="vs-label">Assessment</div><div class="vs-desc">Half-yearly and annual exams. Results publicly ranked. Teachers call out marks in front of classmates. Shame is a motivational tool.</div></div>
+      </div>
+      <div class="vs-item">
+        <span class="vs-icon">💔</span>
+        <div><div class="vs-label">Mental Health</div><div class="vs-desc">Not discussed. Considered weakness. "Study more" is the answer to all anxiety. No school psychologist. No counseling system.</div></div>
+      </div>
+      <div class="vs-item">
+        <span class="vs-icon">🌳</span>
+        <div><div class="vs-label">Outdoor Time</div><div class="vs-desc">Little to none. Most schools have no playground. Tiffin break is 20–30 minutes. PE class rarely happens.</div></div>
+      </div>
+    </div>
+    <div class="contrast-card world-card">
+      <div class="contrast-card-title world">🌍 A Finnish Student's Day</div>
+      <div class="contrast-card-sub">What it looks like in the top system</div>
+      <div class="vs-item">
+        <span class="vs-icon">🌅</span>
+        <div><div class="vs-label">Morning</div><div class="vs-desc">School starts at 8–9 AM. Light backpack — many books stay in school lockers. Free breakfast or affordable breakfast available. No uniform required.</div></div>
+      </div>
+      <div class="vs-item">
+        <span class="vs-icon">🧪</span>
+        <div><div class="vs-label">Class Time</div><div class="vs-desc">Discussion, group projects, experiments, debates. Teachers facilitate — students explore. Questions are encouraged. Multiple right answers exist.</div></div>
+      </div>
+      <div class="vs-item">
+        <span class="vs-icon">🏠</span>
+        <div><div class="vs-label">After School</div><div class="vs-desc">School ends at 1–2 PM in lower grades. Children play, read, do hobbies. Homework in early grades is rare. Evenings are family time.</div></div>
+      </div>
+      <div class="vs-item">
+        <span class="vs-icon">📊</span>
+        <div><div class="vs-label">Assessment</div><div class="vs-desc">Narrative/descriptive feedback in early years. Numerical grades from Grade 4 but never publicly ranked. Failure = opportunity to try differently.</div></div>
+      </div>
+      <div class="vs-item">
+        <span class="vs-icon">💚</span>
+        <div><div class="vs-label">Mental Health</div><div class="vs-desc">School nurse + psychologist in every school. "KiVa" anti-bullying program runs nationally. Health class formally covers mental health, stress, and emotions.</div></div>
+      </div>
+      <div class="vs-item">
+        <span class="vs-icon">🌳</span>
+        <div><div class="vs-label">Outdoor Time</div><div class="vs-desc">Mandatory 15-minute outdoor break every hour. PE multiple days/week. Swimming lessons. Skiing in winter. Nature as classroom is normal.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MISSING SKILLS -->
+<div class="missing-section">
+  <div class="section-title">What Bangladeshi Students Never Learn (But Should)</div>
+  <div class="section-desc" style="color: var(--muted); font-size: 14px; margin-top: 8px; margin-bottom: 0;">Skills formally taught in Finland/Singapore/Japan — completely absent from the Bangladesh NCTB curriculum</div>
+  <div class="missing-grid">
+
+    <div class="missing-card">
+      <div class="missing-icon">🚌</div>
+      <div class="missing-title">Public Etiquette & Civic Manners</div>
+      <div class="missing-desc">Bus manners, queuing, respecting public spaces, road safety — things you saw in that video — formally taught in Japan's Grade 1 and 2 as "Seikatsu" (Life) class.</div>
+      <div class="missing-compare">Japan teaches this as a core Grade 1 subject</div>
+    </div>
+
+    <div class="missing-card">
+      <div class="missing-icon">🍳</div>
+      <div class="missing-title">Cooking & Practical Life Skills</div>
+      <div class="missing-desc">Finland's Home Economics class teaches all students — regardless of gender — to cook, clean, budget, and manage household tasks from Grade 7 onwards.</div>
+      <div class="missing-compare">Finland: mandatory for all genders, Grade 7–9</div>
+    </div>
+
+    <div class="missing-card">
+      <div class="missing-icon">💻</div>
+      <div class="missing-title">Real Coding & Digital Creation</div>
+      <div class="missing-desc">ICT in Bangladesh is largely theory about MS Office. Finnish and Singaporean students write real code (Scratch, Python), build websites, and create digital art starting Grade 3.</div>
+      <div class="missing-compare">Finland/Singapore: real coding from Grade 3</div>
+    </div>
+
+    <div class="missing-card">
+      <div class="missing-icon">🧠</div>
+      <div class="missing-title">Critical Thinking & Debate</div>
+      <div class="missing-desc">Students in Bangladesh are trained to find the "right answer" from the book. Questioning teachers or presenting alternative views is often discouraged. Debate as a formal skill doesn't exist.</div>
+      <div class="missing-compare">Finland: formal debate embedded in every subject</div>
+    </div>
+
+    <div class="missing-card">
+      <div class="missing-icon">💚</div>
+      <div class="missing-title">Mental Health Education</div>
+      <div class="missing-desc">There is no formal health class covering stress, emotions, puberty, relationships, or mental wellbeing in the Bangladesh curriculum. Finland has "Terveystieto" (Health Education) from Grade 7.</div>
+      <div class="missing-compare">Finland: dedicated mental health subject from Grade 7</div>
+    </div>
+
+    <div class="missing-card">
+      <div class="missing-icon">💡</div>
+      <div class="missing-title">Entrepreneurship & Problem Solving</div>
+      <div class="missing-desc">Finnish schools run mini-businesses inside school. Students experience failure, pivot, and succeed in low-stakes environments. Bangladesh curriculum has no entrepreneurship component at any level.</div>
+      <div class="missing-compare">Finland: student businesses run in Grades 8–9</div>
+    </div>
+
+    <div class="missing-card">
+      <div class="missing-icon">🌿</div>
+      <div class="missing-title">Environmental & Climate Education</div>
+      <div class="missing-desc">Bangladesh is the world's most climate-vulnerable country — yet its curriculum has almost no climate science, environmental stewardship, or sustainability content.</div>
+      <div class="missing-compare">Finland/Singapore: climate woven through all subjects</div>
+    </div>
+
+    <div class="missing-card">
+      <div class="missing-icon">🎭</div>
+      <div class="missing-title">Arts, Drama & Music</div>
+      <div class="missing-desc">Art exists on paper in Bangladesh's curriculum but is consistently deprioritized. Music is absent. Drama is absent. Finnish children receive formal music, visual art, and crafts education every single year from Grade 1.</div>
+      <div class="missing-compare">Finland: music, art, crafts every year Grade 1–9</div>
+    </div>
+
+    <div class="missing-card">
+      <div class="missing-icon">🔭</div>
+      <div class="missing-title">Research & Independent Learning</div>
+      <div class="missing-desc">Students never independently research a topic, form a hypothesis, or present findings. All learning is teacher-directed, content-delivered. Finland's Grade 9 students produce a personal research thesis.</div>
+      <div class="missing-compare">Finland: independent thesis at Grade 12 (upper secondary)</div>
+    </div>
+
+    <div class="missing-card">
+      <div class="missing-icon">🏗️</div>
+      <div class="missing-title">Workplace Experience</div>
+      <div class="missing-desc">Finnish Grade 9 students do a mandatory 1–2 week real-world job shadowing internship (TET). Bangladesh students reach university with zero real-world exposure or career awareness.</div>
+      <div class="missing-compare">Finland: mandatory workplace internship at Grade 9</div>
+    </div>
+
+    <div class="missing-card">
+      <div class="missing-icon">📰</div>
+      <div class="missing-title">Media Literacy & Fake News</div>
+      <div class="missing-desc">No subject in Bangladesh teaches students how to evaluate sources, identify misinformation, or read news critically. Finland formally teaches this from Grade 5 onwards as part of digital literacy.</div>
+      <div class="missing-compare">Finland/Singapore: media literacy from Grade 5</div>
+    </div>
+
+    <div class="missing-card">
+      <div class="missing-icon">🤝</div>
+      <div class="missing-title">Social-Emotional Learning</div>
+      <div class="missing-desc">How to manage anger, empathize with others, resolve conflict, express needs — these are foundational life skills taught formally in Finland from Grade 1. Not once mentioned in Bangladesh's NCTB curriculum.</div>
+      <div class="missing-compare">Finland: social-emotional skills from Grade 1 onwards</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  Sources: NCTB Bangladesh · Finnish National Agency for Education (EDUFI) · Singapore MOE · Japan MEXT · UNICEF · World Bank · The Daily Star BD · New Age BD · TBS News · bdnews24 · Dhaka Tribune · UNFPA Bangladesh · UNESCO Institute for Statistics · Bangladesh APSS 2024 (DPE) · CPD Policy Brief 2024
+  <br><br>
+  <strong>Fact-check status (February 2026):</strong> PECE/PSC Class 5 exam abolished from 2024 ✅ | JSC Class 8 exam permanently abolished (last held 2019) ✅ | 2012 curriculum reinstated for 2025 ✅ | New curriculum planned for 2027 | GDP on education 1.69% (FY2025) ✅ | Pupil-teacher ratio 43:1 ✅ (UNESCO/DPE 2024) | Adult literacy 74–79% (range depending on source) ✅
+</div>
+
+<script>
+function toggle(id) {
+  const block = document.getElementById(id);
+  block.classList.toggle('open');
+}
+
+function expandAll() {
+  document.querySelectorAll('.class-block').forEach(b => b.classList.add('open'));
+}
+
+function collapseAll() {
+  document.querySelectorAll('.class-block').forEach(b => b.classList.remove('open'));
+}
+</script>
+
+</body>
+</html>
